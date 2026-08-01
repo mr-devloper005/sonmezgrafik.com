@@ -519,10 +519,12 @@ function ProfileDetail({ post, related: _related }: { post: SitePost; related: S
               </div>
             </div>
             {leadText(post) ? <p className="mt-8 max-w-3xl text-lg font-semibold leading-8 text-[var(--tk-muted)]">{leadText(post)}</p> : null}
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {email ? <a href={`mailto:${email}`} className="rounded-[1.25rem] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-4 text-sm font-bold text-[var(--tk-text)] transition hover:border-[var(--tk-accent)]"><Mail className="mb-2 h-4 w-4 text-[var(--tk-accent)]" /> {email}</a> : null}
-              {website ? <Link href={website} target="_blank" rel="noreferrer" className="rounded-[1.25rem] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-4 text-sm font-bold text-[var(--tk-text)] transition hover:border-[var(--tk-accent)]"><ExternalLink className="mb-2 h-4 w-4 text-[var(--tk-accent)]" /> {website}</Link> : null}
-            </div>
+            {(email || website) ? (
+              <div className="mt-8 flex flex-col gap-2">
+                {email ? <span className="inline-flex items-center gap-2 text-sm text-[var(--tk-muted)]"><Mail className="h-4 w-4 shrink-0 text-[var(--tk-accent)]" /> {email}</span> : null}
+                {website ? <span className="inline-flex items-center gap-2 text-sm text-[var(--tk-muted)]"><ExternalLink className="h-4 w-4 shrink-0 text-[var(--tk-accent)]" /> {website}</span> : null}
+              </div>
+            ) : null}
             <Divider />
             <h2 className="editable-display text-3xl font-black uppercase leading-[.9] text-[var(--tk-accent)]">Their content</h2>
             <BodyContent post={post} />
@@ -537,7 +539,7 @@ function ProfileDetail({ post, related: _related }: { post: SitePost; related: S
                 <p className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[var(--tk-accent)]" /> Direct URL only</p>
               </div>
             </div>
-            <ContactAction website={website} email={email} />
+            <ContactAction website={website} />
           </aside>
         </div>
       </div>
